@@ -15,3 +15,7 @@ fonesy/data/*
 !fonesy/data/dummy/
 fonesy/data/auto-nesy-bench/targets/*_negated.dimacs
 external/
+
+# Hugging Face export (scripts/hf/export.py)
+hf-export/
+.venv-hf/

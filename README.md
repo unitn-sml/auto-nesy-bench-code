@@ -2,7 +2,7 @@
 
 Code and data for **auto-nesy-bench**, a Neuro-Symbolic (NeSy) benchmark for turning natural-language domain knowledge into constraints written in conjunctive normal form formulas with LLMs, and for measuring what is their impact on NeSy predictors.
 
-> Read the [paper](https://arxiv.org/abs/2610.01519) and see the benchmark [website](https://unitn-sml.github.io/auto-nesy-bench/) for more information!
+> Read the [paper](https://arxiv.org/abs/2610.01519), see the benchmark [website](https://unitn-sml.github.io/auto-nesy-bench/) and get the benchmark from the [Hugging Face Hub](https://huggingface.co/datasets/unitn-sml/auto-nesy-bench)!
 
 The pipeline has two stages:
 
@@ -32,7 +32,7 @@ fonesy/                         Python package (python -m fonesy ...)
   data/auto-nesy-bench/         the benchmark: descriptions, oracles, ground-truth DIMACS
   data/dummy/                   seven toy formulas to test the pipeline
 ground-truth-dimacs/            builds the ground-truth CNF of every benchmark
-scripts/                        data generators (Kand-Logic, CLE4EVR, ROAD-R frames)
+scripts/                        data generators (Kand-Logic, CLE4EVR, ROAD-R frames), Hub export
 Makefile                        dataset download and preparation
 ```
 
@@ -75,6 +75,16 @@ The ground-truth CNFs are compiled with PySAT by `ground-truth-dimacs/auto-nesy-
 ```bash
 make auto-nesy-bench
 ```
+
+The benchmark is also on the [Hugging Face Hub](https://huggingface.co/datasets/unitn-sml/auto-nesy-bench), one row per task with its description, variables, ground-truth DIMACS and oracle:
+
+```python
+from datasets import load_dataset
+
+ds = load_dataset("unitn-sml/auto-nesy-bench", "detailed", split="test")  # or "non_detailed"
+```
+
+`scripts/hf/export.py` builds the Hub release from `fonesy/data/auto-nesy-bench/` (`python scripts/hf/export.py --repo-id unitn-sml/auto-nesy-bench --out hf-export`).
 
 ## Data
 
